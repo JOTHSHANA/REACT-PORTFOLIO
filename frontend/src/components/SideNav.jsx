@@ -10,7 +10,7 @@ import PermPhoneMsgIcon from '@mui/icons-material/PermPhoneMsg';
 import Box from '@mui/material/Box';
 import Drawer from '@mui/material/Drawer';
 import './component.css';
-import joImg from '../assets/joImg.jpg';
+import joImg from '../assets/joImg.webp';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import GitHubIcon from '@mui/icons-material/GitHub';
@@ -18,20 +18,25 @@ import TelegramIcon from '@mui/icons-material/Telegram';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import ArticleIcon from '@mui/icons-material/Article';
+import IconButton from '@mui/material/IconButton';
+import CloseIcon from '@mui/icons-material/Close';
 import { useNavigate } from 'react-router-dom';
 // Create a custom-styled Tooltip
 const CustomTooltip = styled(({ className, ...props }) => (
     <Tooltip {...props} classes={{ popper: className }} />
 ))({
     [`& .${tooltipClasses.tooltip}`]: {
-        backgroundColor: '#000', // Background color
-        color: 'white', // Text color
-        fontSize: 13,
+        backgroundColor: 'var(--icons)',
+        color: 'var(--background)',
+        fontFamily: '"Outfit", system-ui, sans-serif',
+        fontSize: 12,
         fontWeight: 700,
-        letterSpacing: "1px",
+        letterSpacing: "0.08em",
+        borderRadius: 999,
+        padding: "6px 10px",
     },
     [`& .${tooltipClasses.arrow}`]: {
-        color: '#000', // Arrow color
+        color: 'var(--icons)',
     },
 });
 
@@ -83,9 +88,18 @@ function SideNav() {
                 overflow: 'hidden'
             }}
             role="presentation"
-            onClick={toggleDrawer(anchor, true)}
             onKeyDown={toggleDrawer(anchor, false)}
         >
+            <IconButton
+                aria-label="Close"
+                className="studio-popup-close"
+                onClick={() => {
+                    setState({ right: false });
+                    setDrawerVisible(false);
+                }}
+            >
+                <CloseIcon />
+            </IconButton>
             <div className='side-profile'>
 
                 <div className='photo'>
@@ -131,7 +145,7 @@ function SideNav() {
                             </div>
                         </a>
                     </div>
-                    <img data-aos="fade-up" data-aos-duration="1000" data-aos-delay="10" className='joImg' src={joImg} alt="" />
+                    <img data-aos="fade-up" data-aos-duration="1000" data-aos-delay="10" className='joImg' src={joImg} alt="Jothshana" decoding="async" />
 
 
                 </div>
@@ -141,9 +155,10 @@ function SideNav() {
                 </div>
                 {drawerVisible && (
                     <div className='drawer' data-aos="fade-up">
-                        <div style={{ height: "40px", width: "100%", border: "1px solid black", backgroundColor: "var(--background)", borderRadius: "10px 10px 0px 0px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                        <div className="cv-bar">
                             <div className='download-button'>
-                                <button className='button' style={{ position: "relative", left: "0" }} onClick={() => {
+                                <button type="button" className="cv-dismiss" onClick={() => setDrawerVisible(false)}>Close</button>
+                                <button className='button' onClick={() => {
                                     const link = document.createElement('a');
                                     link.href = `https://drive.google.com/uc?export=download&id=${pdfLink}`;
                                     link.download = 'file.pdf';
@@ -239,6 +254,8 @@ function SideNav() {
                     anchor='right'
                     open={state['right']}
                     onClose={toggleDrawer('right', false)}
+                    ModalProps={{ disableScrollLock: true }}
+                    PaperProps={{ className: 'studio-drawer' }}
                 >
                     {list('right')}
                 </Drawer>

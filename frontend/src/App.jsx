@@ -1,15 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import "./App.css";
 import SideNav from "./components/SideNav";
 import DownNav from "./components/DownNav";
-import TopNav from "./components/TopNav";
 import PortfolioContent from "./allpages/PortfolioContent";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./allpages/Home";
-import About from "./allpages/About";
-import Skills from "./allpages/Skills";
-import Projects from "./allpages/Projects";
-import Contacts from "./allpages/Contacts";
+import { Routes, Route } from "react-router-dom";
 
 
 

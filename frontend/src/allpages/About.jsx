@@ -1,12 +1,12 @@
 import React, { useState } from 'react'
 import 'aos/dist/aos.css'
-import about from '../assets/about.png';
+import about from '../assets/about.webp';
 
 
 function About() {
     const [pdfLink, setPdfLink] = useState('1gVr5Q2U_YSUa_Pl4hvKmM8jEy5FNROYq');
     return (
-        <div className='about' id='about'>
+        <div className='about'>
             <div className='text-area-about'>
                 <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="5" style={{ fontSize: "18px" }}><b>ABOUT ME</b></p>
                 <p data-aos="fade-down" data-aos-duration="700" data-aos-delay="5"><b>__Who am I?__</b></p>
@@ -31,7 +31,7 @@ function About() {
                             <div className='floating-box' data-aos="fade-left" data-aos-duration="1000" data-aos-delay="10">JOTHSHANA S M</div>
                             <div className='floating-box' data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200"> PASSIONATE WEB DEVELOPER</div>
                         </div>
-                        <img data-aos="zoom-in-up" data-aos-duration="1000" data-aos-delay="10" style={{ height: "250px" }} className='abt-img' src={about} alt="image" />
+                        <img data-aos="zoom-in-up" data-aos-duration="1000" data-aos-delay="10" style={{ height: "250px" }} className='abt-img' src={about} alt="Jothshana" loading="lazy" decoding="async" />
                     </div>
                 </div>
             </div>

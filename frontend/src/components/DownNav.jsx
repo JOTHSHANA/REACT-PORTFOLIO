@@ -13,9 +13,11 @@ import InstagramIcon from '@mui/icons-material/Instagram';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
+import IconButton from '@mui/material/IconButton';
+import CloseIcon from '@mui/icons-material/Close';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import TelegramIcon from '@mui/icons-material/Telegram';
-import joImg from '../assets/joImg.jpg';
+import joImg from '../assets/joImg.webp';
 import ArticleIcon from '@mui/icons-material/Article';
 
 
@@ -27,14 +29,17 @@ const CustomTooltip = styled(({ className, ...props }) => (
     <Tooltip {...props} classes={{ popper: className }} />
 ))({
     [`& .${tooltipClasses.tooltip}`]: {
-        backgroundColor: '#000',
-        color: 'white',
-        fontSize: 13,
+        backgroundColor: 'var(--icons)',
+        color: 'var(--background)',
+        fontFamily: '"Outfit", system-ui, sans-serif',
+        fontSize: 12,
         fontWeight: 700,
-        letterSpacing: "1px",
+        letterSpacing: "0.08em",
+        borderRadius: 999,
+        padding: "6px 10px",
     },
     [`& .${tooltipClasses.arrow}`]: {
-        color: '#000',
+        color: 'var(--icons)',
     },
 });
 
@@ -55,15 +60,20 @@ function DownNav() {
     const navigate = useNavigate();
 
     useEffect(() => {
+        const visible = new Map();
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        setActiveItem(entry.target.id);
+                        visible.set(entry.target.id, entry.intersectionRatio);
+                    } else {
+                        visible.delete(entry.target.id);
                     }
                 });
+                const current = [...visible.entries()].sort((a, b) => b[1] - a[1])[0];
+                if (current) setActiveItem(current[0]);
             },
-            { threshold: 0.6 }
+            { root: document.querySelector('.scroll-div'), threshold: [0.25, 0.45, 0.7] }
         );
 
         sections.forEach(({ id }) => {
@@ -71,12 +81,7 @@ function DownNav() {
             if (section) observer.observe(section);
         });
 
-        return () => {
-            sections.forEach(({ id }) => {
-                const section = document.getElementById(id);
-                if (section) observer.unobserve(section);
-            });
-        };
+        return () => observer.disconnect();
     }, []);
 
     const scrollToSection = (sectionId) => {
@@ -137,35 +142,42 @@ function DownNav() {
 
 
 
-                <Dialog open={openPdfPopup} onClose={() => setOpenPdfPopup(false)} fullWidth maxWidth="md">
-                    <div style={{ backgroundColor: "var(--background)", color: "var(--text)" }}>
-                        <DialogTitle>Curriculum Vitae</DialogTitle>
-                        <DialogContent>
-                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                                <button className='button' onClick={() => {
-                                    const link = document.createElement('a');
-                                    link.href = `https://drive.google.com/uc?export=download&id=${pdfLink}`;
-                                    link.download = 'file.pdf';
-                                    document.body.appendChild(link);
-                                    link.click();
-                                    document.body.removeChild(link);
-                                }}>Download</button>
-                            </div>
-                            <div className='pdf-view'>
-                                <iframe
-                                    src={`https://drive.google.com/file/d/${pdfLink}/preview`}
-                                    style={{ width: '100%', height: '500px', border: 'none' }}
-                                    allow="autoplay"
-                                ></iframe>
-                            </div>
-                        </DialogContent>
-                    </div>
+                <Dialog open={openPdfPopup} onClose={() => setOpenPdfPopup(false)} fullWidth maxWidth="md" disableScrollLock PaperProps={{ className: 'studio-popup studio-cv' }}>
+                    <DialogTitle>
+                        Curriculum Vitae
+                        <IconButton aria-label="Close" className="studio-popup-close" onClick={() => setOpenPdfPopup(false)}>
+                            <CloseIcon />
+                        </IconButton>
+                    </DialogTitle>
+                    <DialogContent>
+                        <div className="studio-popup-actions">
+                            <button className='button' onClick={() => {
+                                const link = document.createElement('a');
+                                link.href = `https://drive.google.com/uc?export=download&id=${pdfLink}`;
+                                link.download = 'file.pdf';
+                                document.body.appendChild(link);
+                                link.click();
+                                document.body.removeChild(link);
+                            }}>Download</button>
+                        </div>
+                        <div className='pdf-view'>
+                            <iframe
+                                src={`https://drive.google.com/file/d/${pdfLink}/preview`}
+                                title="Curriculum Vitae"
+                                allow="autoplay"
+                            ></iframe>
+                        </div>
+                    </DialogContent>
                 </Dialog>
 
-                <Dialog open={openProfilePopup} onClose={() => setOpenProfilePopup(false)} fullWidth maxWidth="sm">
-                    <div style={{ backgroundColor: "var(--background)", color: "var(--text)" }}>
-                        <DialogTitle>Hi, I'm Jothshana S M!</DialogTitle>
-                        <DialogContent>
+                <Dialog open={openProfilePopup} onClose={() => setOpenProfilePopup(false)} fullWidth maxWidth="sm" disableScrollLock PaperProps={{ className: 'studio-popup' }}>
+                    <DialogTitle>
+                        Hi, I&apos;m Jothshana
+                        <IconButton aria-label="Close" className="studio-popup-close" onClick={() => setOpenProfilePopup(false)}>
+                            <CloseIcon />
+                        </IconButton>
+                    </DialogTitle>
+                    <DialogContent>
                             <div className='side-profile'>
                                 <div className='photo'>
                                     <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
@@ -174,7 +186,7 @@ function DownNav() {
                                         <GitHubIcon sx={{ color: "var(--icons)", fontSize: "30px" }} />
                                         <TelegramIcon sx={{ color: "var(--icons)", fontSize: "30px" }} />
                                     </div>
-                                    <img className='joImgs' src={joImg} alt="Profile" />
+                                    <img className='joImgs' src={joImg} alt="Profile" decoding="async" />
                                 </div>
                                 <div className='info'>
                                     <p style={{ letterSpacing: "0px", padding: "0px 10px", fontWeight: "500", color: "var(--icons)" }}>A dedicated web developer with a passion for creating stunning digital experiences. Currently pursuing a Bachelor of Engineering at Bannari Amman Institute of Technology, Erode, Tamil Nadu.</p>
@@ -185,7 +197,6 @@ function DownNav() {
                                 </div>
                             </div>
                         </DialogContent>
-                    </div>
                 </Dialog>
 
 

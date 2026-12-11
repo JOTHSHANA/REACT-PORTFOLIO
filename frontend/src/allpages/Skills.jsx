@@ -1,22 +1,20 @@
 import React from 'react';
 import './content.css'; // Make sure to import the CSS file
-import python from '../assets/python.png';
-import java from '../assets/java.png'; // Update to correct image
-import c_lang from '../assets/c_lang.png'; // Add C image
-import html from '../assets/html.png'; // Add image path for HTML
-import css from '../assets/css.png'; // Add image path for CSS
-import js from '../assets/js.png'; // Add image path for JavaScript
-import react from '../assets/react.png'; // Add image path for React.js
-import node from '../assets/node.png'; // Add image path for Node.js
-import express from '../assets/express.png'; // Add image path for Express.js
-import mysql from '../assets/mysql.png'; // Add image path for MySQL
-import git from '../assets/git.png'; // Add image path for Git
-import github from '../assets/github.png'; // Add image path for GitHub
-import linux from '../assets/linux.png'; // Add image path for Linux
+import java from '../assets/java.webp';
+import c_lang from '../assets/c_lang.webp'; // Add C image
+import html from '../assets/html.webp'; // Add image path for HTML
+import css from '../assets/css.webp'; // Add image path for CSS
+import js from '../assets/js.webp'; // Add image path for JavaScript
+import react from '../assets/react.webp'; // Add image path for React.js
+import node from '../assets/node.webp'; // Add image path for Node.js
+import express from '../assets/express.webp'; // Add image path for Express.js
+import mysql from '../assets/mysql.webp'; // Add image path for MySQL
+import git from '../assets/git.webp'; // Add image path for Git
+import github from '../assets/github.webp'; // Add image path for GitHub
+import linux from '../assets/linux.webp'; // Add image path for Linux
 
 const skillsImages = {
-    Python: python,
-    java: java,
+    Java: java,
     "C Language": c_lang,
     HTML: html,
     CSS: css,
@@ -28,6 +26,12 @@ const skillsImages = {
     Git: git,
     GitHub: github,
     Linux: linux,
+};
+
+const imageForSkill = (name) => {
+    if (skillsImages[name]) return skillsImages[name];
+    const match = Object.keys(skillsImages).find((key) => key.toLowerCase() === name.toLowerCase());
+    return match ? skillsImages[match] : '';
 };
 
 const skillsData = [
@@ -45,9 +49,23 @@ const skillsData = [
     { name: 'Linux', percentage: 60 },
 ];
 
+function tiltCard(event) {
+    const card = event.currentTarget;
+    const bounds = card.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    card.style.setProperty('--rx', `${(-y * 10).toFixed(2)}deg`);
+    card.style.setProperty('--ry', `${(x * 12).toFixed(2)}deg`);
+}
+
+function resetTilt(event) {
+    event.currentTarget.style.setProperty('--rx', '0deg');
+    event.currentTarget.style.setProperty('--ry', '0deg');
+}
+
 function Skills() {
     return (
-        <div className='skills' id='skills'>
+        <div className='skills'>
             <div className='text-area-skills'>
                 <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="5" style={{ fontSize: "18px" }}>
                     <b>MY SKILLS</b>
@@ -57,19 +75,24 @@ function Skills() {
                 </p>
                 <div className='page-content'>
                     <section className="skillss">
-                        <ul style={{ listStyle: "none", padding: 0 }}>
+                        <ul className="skill-grid">
                             {skillsData.map((skill, index) => (
-                                <li data-aos="flip-left" data-aos-duration="1000" data-aos-delay="20" key={index} style={{ display: 'inline-block', width: '18%' }}>
-                                    {/* Use skillsImages object to map skill name to image */}
-                                    <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-start", gap: "10px" }}>
-                                        <img data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="10" style={{ height: "70px", backgroundColor: "white", marginBottom: "10px", borderRadius: "5px", height: "60px", width: "60px", border: "2px solid var(--icons-rev)" }} src={skillsImages[skill.name]} alt={skill.name} />
-                                        <div data-aos="fade-right" data-aos-duration="1000" data-aos-delay="10" style={{ fontSize: "20px", fontWeight: "500", color: "var(--text)" }}>{skill.name}</div>
+                                <li
+                                    key={skill.name}
+                                    className={`skill-tile shape-${index % 3}`}
+                                    data-parallax={index % 2 === 0 ? '0.045' : '-0.04'}
+                                    onMouseMove={tiltCard}
+                                    onMouseLeave={resetTilt}
+                                >
+                                    <div className="skill-orb" style={{ '--p': skill.percentage }}>
+                                        <svg viewBox="0 0 36 36" className="skill-ring" aria-hidden="true">
+                                            <path className="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                            <path className="ring-fg" strokeDasharray={`${skill.percentage}, 100`} d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        </svg>
+                                        <img width="54" height="54" loading="lazy" decoding="async" src={imageForSkill(skill.name)} alt="" />
                                     </div>
-                                    <div className="progress-bar">
-                                        <div className="progress" style={{ width: `${skill.percentage}%`, transition: 'width 2s ease-in-out' }}></div>
-                                    </div>
-                                    <span className="percentage">{skill.percentage}%</span>
-
+                                    <span className="skill-name">{skill.name}</span>
+                                    <span className="skill-pct">{skill.percentage}%</span>
                                 </li>
                             ))}
                         </ul>
